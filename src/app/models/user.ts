@@ -1,23 +1,15 @@
+import { Roles } from "./roles";
+
 export interface User {
-    _id?:string
+    _id?:string,
     email?:string,
-    password?:string,
-    roles?:string[]    
-}
-
-export interface AdminUserResponse {
-    _id?:string
-    isActive?:boolean,
+    password:string,
+    name?: string,
     lastName?:string,
-    matricula?:string,
-    name?:string
-    user?:User
+    roles?:Roles[]
 }
 
-
-export interface AdminUserRequest {
-    lastName?:string,
-    matricula?:string,
-    name?:string
-    user?:User
-}
+export interface loginResponse {
+    token:string,
+    user:User
+} 

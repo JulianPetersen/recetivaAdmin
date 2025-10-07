@@ -2,16 +2,19 @@ import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject } from 'rxjs';
 import { AlertComponent } from '../components/ui/alert/alert.component';
+import { User } from '../models/user';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class GlobalService {
-
+  logedUser:User
+  
   constructor(public dialog: MatDialog) {
 
    }
+
 
   URL: string = "http://localhost:5000/api"
 
@@ -37,17 +40,28 @@ export class GlobalService {
     });
   }
 
-  isUserAdmin() {
-    const roles = JSON.parse(localStorage.getItem('roles') || '[]');
-    // Verificar si el usuario tiene rol de "admin" o "moderator"
-    if (roles.includes('admin')) {
-      return true;
-    }
-    return false;
+  // isUserAdmin() {
+  //   const roles = JSON.parse(localStorage.getItem('roles') || '[]');
+  //   // Verificar si el usuario tiene rol de "admin" o "moderator"
+  //   if (roles.includes('admin')) {
+  //     return true;
+  //   }
+  //   return false;
+  // }
+
+  getDataUser(){
+    const userData = JSON.parse(localStorage.getItem('dataUser'))
+    return userData
   }
 
-  getUserIdByLocalStorage(){
-    const userId = localStorage.getItem('userId')
-    return userId
+  isUserAdmin() {
+    const user = JSON.parse(localStorage.getItem('dataUser') || '{}');
+    
+    if (!user.roles || !Array.isArray(user.roles)) {
+      return false;
+    }
+  
+    // Verificar si alguno de los roles tiene name === 'admin'
+    return user.roles.some((role: any) => role.name === 'admin');
   }
 }

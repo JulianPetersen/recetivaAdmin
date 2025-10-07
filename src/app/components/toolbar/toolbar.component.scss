@@ -2,7 +2,7 @@
 .content{
     width: 100%;
     display: flex;
-    background-color: #2E4A4D;
+    background-color: #eb5d44;
     .logo{
         width: 250px;
         display: flex;
@@ -14,11 +14,14 @@
             font-family: "Montserrat", sans-serif;
             margin:5px;
         }
+        img{
+            width: 30px;
+        }
     }
     .toolbar{
         flex: 1;
         display: flex;
-        background-color: #2E4A4D;
+        background-color: #eb5d44;
         justify-content: end;
         align-items: center;
         .menu{

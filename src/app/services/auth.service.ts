@@ -11,14 +11,13 @@ export class AuthService {
 
   constructor(private http:HttpClient, private router:Router, private global:GlobalService) { }
 
-  register(user:User,platform:string){
-    let params = new HttpParams()
-    .set('platform', platform)
-    return this.http.post(`${this.global.URL}/auth/signup`, user,{ params })
+  register(user:User){
+    return this.http.post(`${this.global.URL}/auth/signup`, user)
   }
 
+
   login(user:User){
-    return this.http.post(`${this.global.URL}/auth/signinweb`, user)
+    return this.http.post(`${this.global.URL}/auth/signIn`, user)
   }
 
 
@@ -33,12 +32,5 @@ export class AuthService {
     this.router.navigate(['/login'])
   }
 
-  getUserRoles(): string[] {
-    return JSON.parse(localStorage.getItem('roles') || '[]');
-  }
 
-  isAdminOrModerator(): boolean {
-    const roles = this.getUserRoles();
-    return roles.includes('admin') || roles.includes('moderator');
-  }
 }

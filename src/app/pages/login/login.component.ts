@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
-import { User } from '../../models/user';
+import { loginResponse, User } from '../../models/user';
 import { GlobalService } from '../../services/global.service';
 
 @Component({
@@ -13,28 +13,27 @@ export class LoginComponent {
 
   constructor(private auth:AuthService, private router:Router,public global:GlobalService) { }
 
-  usuario:User = {
-
+  user:User = {
     email:"",
-    password:""
-  };
+    password:"",
+  }
 
   errorLogin:string=""
 
-  loggin() {
-    this.auth.login(this.usuario)
+
+  login(){
+    console.log(this.user)
+    this.auth.login(this.user)
       .subscribe({
-        next: (res: any) => {
-          localStorage.setItem('token', res.token)
-          localStorage.setItem('userId', res.userId);
-          localStorage.setItem('roles', JSON.stringify(res.roles)); // Guardar roles
-          this.router.navigate(['/admin'])
+        next: ((res:loginResponse) => {
           console.log(res)
-        },
-        error: (e) => {
-          this.errorLogin = e.error.message
-          console.log(e.error.message)
-        }
+          localStorage.setItem('token',res.token)
+          localStorage.setItem('dataUser', JSON.stringify(res.user))
+          this.router.navigateByUrl('admin')
+        }),
+        error: ((err) => {
+          this.errorLogin = err.message
+        })
       })
   }
 }

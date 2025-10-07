@@ -3,6 +3,7 @@
     display: flex;
     height: 100vh;
     background-color: rgb(241, 241, 241);
+    overflow: hidden;
     .contenedor{
         width: 100%;
         min-height: 100vh;
@@ -10,6 +11,11 @@
         flex-direction: column;
         flex-wrap: wrap;
         overflow-y: auto;
-      
+        .welcome{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     }
 }

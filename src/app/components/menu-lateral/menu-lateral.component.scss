@@ -1,11 +1,11 @@
 .content{
     width: 100%;
     display: flex;
-    height: 100%;
+    height: 100vh;
     .menu{
-        height: 100%;
+        height: 100vh;
         width: 250px;
-        background-color:  #2E4A4D;
+        background-color:  #eb5d44;
       
         
         .buttons{
@@ -28,7 +28,7 @@
         margin-left: 16px;
         display: flex;
         flex-direction: column;
-        background-color: #497a80;
+        background-color: #ff9a88;
       
         button {
           font-size: 0.9em;
